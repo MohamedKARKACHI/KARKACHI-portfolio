@@ -16,7 +16,7 @@ export function Education() {
   const preview = useRef<HTMLDivElement>(null)
   const [pointed, setPointed] = useState<string>()
   const { language, t } = useLanguage()
-  const academic: { title: string; items: Project[] } = t.about.projectGroups[2]
+  const academic: { title: string; items: Project[] } = t.about.projectGroups.at(-1)!
 
   // the picture of the project under the cursor follows it, leaning into the movement
   useEffect(() => {
