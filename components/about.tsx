@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { Github, Linkedin } from "lucide-react"
 import Image from "next/image"
 import { CertificationHoverCard } from "./certification-hover-card"
-import { ProjectHoverCard } from "./project-hover-card"
+import { ProjectCard } from "./project-card"
 import { useLanguage } from "@/components/language-provider"
 
 export function About() {
@@ -33,110 +33,42 @@ export function About() {
     }
   }, [])
 
-  const downloadCV = () => {
-    const cvContent = `
-    KARKACHI MOHAMED
-    Futur Ingénieur Test & Qualité Logicielle
-    
-    CONTACT
-    Email: karkachimohamed045@gmail.com
-    Phone: +212 619-176173
-    Location: Marrakech
-    LinkedIn: https://linkedin.com/in/mohamed-karkachi
-    
-    PROFILE
-    Étudiant en dernière année du cycle ingénieur MIAGE à l'EMSI, à la recherche d'un stage de fin d'études (PFE) de 4 à 6 mois. Bonnes connaissances en développement web et mobile (React, Node.js, Spring Boot) avec un intérêt pour les tests logiciels et l'assurance qualité.
-    
-    FORMATION ACADÉMIQUE
-    2023 – 2026: EMSI, Marrakech - Cycle Ingénieur en Informatique et Réseaux
-    2021 – 2023: OFPPT, SYBANTIC, Marrakech - Diplôme Technicien Specialisé Infrastructure Degital Option Cloud Computing
-    
-    EXPÉRIENCES PROFESSIONNELLES
-    Juil. 2025 – Sept. 2025: Z.H MAC Negos - Stagiaire en Développeur Full Stack
-    Juil. 2024 – Sept. 2024: FIZAZI & ASSOCIES - Stagiaire en Développeur Full Stack
-    Juil. 2023 – Août 2023: Ciment du Maroc - Stagiaire en Développeur Full Stack
-    
-    COMPÉTENCES TECHNIQUE
-    Programmation: C, C++, JAVA, Python, POO, UML
-    Frameworks: React js, ReactNative, Laravel, Nest js, Django
-    Web/DB: HTML, CSS, JAVASCRIPT, PHP, SQL Server, Maria db, Mongo DB
-    `
-    const element = document.createElement("a")
-    const file = new Blob([cvContent], { type: "text/plain" })
-    element.href = URL.createObjectURL(file)
-    element.download = "Karkachi_Mohamed_CV.txt"
-    document.body.appendChild(element)
-    element.click()
-    document.body.removeChild(element)
-  }
-
   const certifications = [
     {
       title: "Java SE 17 Developer (1Z0-829)",
       provider: "Oracle",
-      date: "2024",
-      type: "CERTIFICATION",
-      verifyUrl: "#",
+      date: "Nov. 2025",
+      verifyUrl: "#oracle-java-cert",
       previewUrl: "/oracle-certificate.jpg",
     },
     {
       title: "COCIA",
       provider: "Conference",
-      date: "Avril 2025",
-      type: "CONFERENCE",
+      date: "Apr. 2025",
       verifyUrl: "#",
       previewUrl: "/business-conference.png",
     },
     {
       title: "EMSISTE INNOV",
       provider: "Conference",
-      date: "Mai 2025",
-      type: "CONFERENCE",
+      date: "May 2025",
       verifyUrl: "#",
       previewUrl: "/business-conference.png",
     },
     {
       title: "AISEC",
       provider: "Conference",
-      date: "Mai 2025",
-      type: "CONFERENCE",
+      date: "May 2025",
       verifyUrl: "#",
       previewUrl: "/business-conference.png",
     },
   ]
 
-  const skillCategories = [
-    {
-      category: "Languages",
-      skills: ["Java", "JavaScript", "Python", "C++", "PHP", "UML"],
-    },
-    {
-      category: "Frontend",
-      skills: ["React", "React Native", "CSS", "HTML", "Tailwind CSS"],
-    },
-    {
-      category: "Backend",
-      skills: ["Spring Boot", "Nest.js", "Laravel", "Django"],
-    },
-    {
-      category: "Databases",
-      skills: ["MySQL", "MongoDB", "MariaDB", "SQL Server", "Elasticsearch"],
-    },
-    {
-      category: "DevOps & Cloud",
-      skills: ["Docker", "Kubernetes", "Azure", "GitHub", "AWS"],
-    },
-    {
-      category: "Tools",
-      skills: ["VS Code", "GitHub", "Photoshop", "Illustrator"],
-    },
-  ]
-
   return (
-    <section ref={sectionRef} id="about" className="relative py-24 px-6 md:px-12 bg-background">
+    <section ref={sectionRef} id="about" className="relative py-24 bg-background">
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-4 gap-12 items-start">
-          <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-12 md:sticky md:top-28">
             {/* Sidebar navigation */}
             <nav
               className={`flex flex-col gap-6 transition-all duration-1000 ${
@@ -144,36 +76,21 @@ export function About() {
               }`}
             >
               <div className="space-y-3">
-                <a
-                  href="#experience"
-                  className="block text-lg font-semibold text-accent hover:text-highlight transition-colors"
-                >
-                  {t.nav.experience}
-                </a>
-                <a
-                  href="#projects"
-                  className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {t.nav.projects}
-                </a>
-                <a
-                  href="#skills"
-                  className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {t.nav.skills}
-                </a>
-                <a
-                  href="#certifications"
-                  className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {t.about.certificationsTitle}
-                </a>
-                <a
-                  href="#coursera"
-                  className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {t.about.courseraTitle}
-                </a>
+                {[
+                  { href: "#experience", label: t.nav.experience },
+                  { href: "#projects", label: t.nav.projects },
+                  { href: "#skills", label: t.nav.skills },
+                  { href: "#certifications", label: t.about.certificationsTitle },
+                  { href: "#coursera", label: t.about.courseraTitle },
+                ].map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className="block text-sm text-muted-foreground hover:text-accent transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                ))}
               </div>
             </nav>
 
@@ -186,7 +103,7 @@ export function About() {
             >
               <Image
                 src="/images/design-mode/profile_image.png"
-                alt="Mohammed Karkachi"
+                alt="Mohamed Karkachi"
                 width={200}
                 height={200}
                 className="w-full h-full object-cover"
@@ -251,11 +168,11 @@ export function About() {
               }`}
               style={{ transitionDelay: "400ms" }}
             >
-              <h3 className="text-2xl font-bold text-foreground">{t.about.experienceTitle}</h3>
+              <h3 className="text-3xl font-bold text-foreground">{t.about.experienceTitle}</h3>
               <div className="space-y-4">
                 {t.about.experience.map((exp, index) => (
                   <div key={index} className="pb-4 border-b border-border last:border-b-0">
-                    <div className="flex items-start justify-between gap-4 mb-2">
+                    <div className="flex flex-col-reverse sm:flex-row items-start sm:justify-between gap-x-4 mb-2">
                       <div>
                         <h4 className="font-semibold text-foreground">{exp.title}</h4>
                         <p className="text-sm text-accent">{exp.company}</p>
@@ -276,68 +193,22 @@ export function About() {
               }`}
               style={{ transitionDelay: "500ms" }}
             >
-              <h3 className="text-2xl font-bold text-foreground">{t.about.projectsTitle}</h3>
-              <div className="space-y-4">
-                {t.about.personalProjects.map((project, index) => (
-                  <ProjectHoverCard
-                    key={index}
-                    previewUrl={project.previewUrl}
-                    title={project.title}
-                    imageWidth={140}
-                    imageHeight={160}
-                  >
-                    <div className="p-5 bg-card border border-border rounded-xl hover:border-accent hover:shadow-lg transition-all duration-300 hover:-translate-y-1 h-full flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-start justify-between gap-4 mb-2">
-                          <div>
-                            <h4 className="font-semibold text-foreground hover:text-accent transition-colors">
-                              {project.title}
-                            </h4>
-                            <p className="text-sm text-foreground/80 mt-2">{project.description}</p>
-                          </div>
-                        </div>
-                        <div className="flex flex-wrap gap-2 mt-4">
-                          {project.technologies.map((tech, i) => {
-                            const colors = [
-                              "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
-                              "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300",
-                              "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300",
-                              "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300",
-                              "bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-300",
-                              "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300",
-                            ]
-                            const colorClass = colors[i % colors.length]
-
-                            return (
-                              <span key={tech} className={`px-3 py-1 rounded-full text-xs font-medium ${colorClass}`}>
-                                {tech}
-                              </span>
-                            )
-                          })}
-                        </div>
-                        {project.link && (
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium bg-accent/10 text-accent hover:bg-accent hover:text-card rounded-lg mt-3 transition-all duration-300"
-                          >
-                            <span>{t.about.viewLiveProject}</span>
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                              />
-                            </svg>
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </ProjectHoverCard>
-                ))}
-              </div>
+              <h3 className="text-3xl font-bold text-foreground">{t.about.projectsTitle}</h3>
+              {t.about.projectGroups.map((group) => (
+                <div key={group.title} className="space-y-4 pt-2">
+                  <h4 className="text-lg font-semibold text-foreground">{group.title}</h4>
+                  <div className="grid md:grid-cols-2 gap-5">
+                    {group.items.map((project, index) => (
+                      <ProjectCard
+                        key={project.title}
+                        project={project}
+                        // an odd group opens on a wide card, so the grid never ends on a hole
+                        wide={index === 0 && group.items.length % 2 === 1}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
 
             {/* Skills section */}
@@ -353,35 +224,11 @@ export function About() {
                 <p className="text-muted-foreground">{t.about.skillsSubtitle}</p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {skillCategories.map((cat, idx) => (
-                  <div
-                    key={idx}
-                    className="group relative p-5 bg-card border border-border rounded-xl hover:border-accent hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-                  >
-                    <h4 className="font-semibold text-foreground mb-4 text-sm uppercase tracking-wider">
-                      {cat.category}
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {cat.skills.map((skill, i) => {
-                        const colors = [
-                          "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
-                          "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300",
-                          "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300",
-                          "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300",
-                          "bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-300",
-                          "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300",
-                        ]
-                        const colorClass = colors[i % colors.length]
-
-                        return (
-                          <span key={skill} className={`px-3 py-1 rounded-full text-xs font-medium ${colorClass}`}>
-                            {skill}
-                          </span>
-                        )
-                      })}
-                    </div>
-                    <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {t.about.skillCategories.map((cat) => (
+                  <div key={cat.category} className="p-5 bg-card border border-border rounded-xl">
+                    <h4 className="font-semibold text-foreground mb-2">{cat.category}</h4>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{cat.skills.join(", ")}</p>
                   </div>
                 ))}
               </div>
@@ -409,28 +256,18 @@ export function About() {
                     imageWidth={140}
                     imageHeight={160}
                   >
-                    <div className="p-5 bg-card border border-border rounded-xl hover:border-accent hover:shadow-lg transition-all duration-300 hover:-translate-y-1 h-full flex flex-col justify-between">
+                    <div className="p-5 bg-card border border-border rounded-xl h-full flex flex-col justify-between">
                       <div>
-                        <div className="flex items-start justify-between gap-4 mb-2">
-                          <div>
-                            <h4 className="font-semibold text-foreground hover:text-accent transition-colors">
-                              {cert.title}
-                            </h4>
-                            <p className="text-sm text-muted-foreground">{cert.provider}</p>
-                          </div>
-                          <span className="px-2 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium whitespace-nowrap">
-                            {cert.type}
-                          </span>
-                        </div>
-                        <p className="text-sm text-foreground/80 mt-2">
-                          {cert.type === "CONFERENCE"
-                            ? `Attended ${cert.title} conference in ${cert.date}`
-                            : `Earned ${cert.title} certification from ${cert.provider}`}
-                        </p>
+                        <h4 className="font-semibold text-foreground">{cert.title}</h4>
+                        <p className="text-sm text-muted-foreground">{cert.provider}</p>
                       </div>
                       <div className="mt-4 pt-4 border-t border-border flex items-center justify-between">
                         <span className="text-xs text-muted-foreground">{cert.date}</span>
-                        <span className="text-xs font-medium text-accent group-hover:underline">View Certificate</span>
+                        {cert.verifyUrl !== "#" && (
+                          <a href={cert.verifyUrl} className="text-xs font-medium text-accent hover:underline">
+                            View Certificate
+                          </a>
+                        )}
                       </div>
                     </div>
                   </CertificationHoverCard>
@@ -538,9 +375,6 @@ export function About() {
                           </h4>
                           <p className="text-sm text-muted-foreground">{cert.provider}</p>
                         </div>
-                        <span className="px-2 py-1 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 text-xs font-medium whitespace-nowrap">
-                          Coursera
-                        </span>
                       </div>
                     </div>
                     <div className="mt-4 pt-4 border-t border-border flex items-center justify-between">
@@ -587,30 +421,17 @@ export function About() {
                   <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8 pt-4">
                     <div>
                       <span className="text-muted-foreground font-semibold">Credential ID:</span>
-                      <p className="text-foreground font-mono text-lg tracking-wide">103114613OCPJSE17</p>
+                      <p className="text-foreground font-mono tracking-wide">103114613OCPJSE17</p>
                     </div>
                     <div>
                       <span className="text-muted-foreground font-semibold">Date Earned:</span>
                       <p className="text-foreground">November 07, 2025</p>
                     </div>
                   </div>
-
-                  <a
-                    href="https://www.oracle.com/certificate"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground rounded-lg font-semibold hover:bg-accent/90 transition-colors mt-4"
-                  >
-                    Verify Certificate
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </a>
                 </div>
               </div>
             </div>
 
-            {/* CTA Button */}
           </div>
         </div>
       </div>

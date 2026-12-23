@@ -14,10 +14,8 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>("en")
-  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
     if (typeof window !== "undefined") {
       const savedLang = localStorage.getItem("language") as Language
       if (savedLang) {
@@ -31,10 +29,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     if (typeof window !== "undefined") {
       localStorage.setItem("language", lang)
     }
-  }
-
-  if (!mounted) {
-    return <>{children}</>
   }
 
   return (

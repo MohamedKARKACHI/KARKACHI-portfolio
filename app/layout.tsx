@@ -10,8 +10,9 @@ import { LanguageProvider } from "@/components/language-provider"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Mohammed Karkachi - Full Stack Developer",
-  description: "Full Stack Developer specializing in Spring Boot and React",
+  title: "Mohamed Karkachi, Full Stack & Mobile Developer",
+  description:
+    "Real-estate CRM, iPhone apps and websites built in Marrakech with Spring Boot, Angular, React and Swift.",
 }
 
 export default function RootLayout({
@@ -23,7 +24,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
         <LanguageProvider>
-          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+          <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
             <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
             <CertificateHoverPreview />
           </ThemeProvider>

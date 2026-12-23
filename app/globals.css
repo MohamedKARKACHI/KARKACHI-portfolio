@@ -4,28 +4,27 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Updated light mode colors for better contrast and vibrant accents */
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.15 0.01 270);
-  --card: oklch(0.98 0 0);
-  --card-foreground: oklch(0.15 0.01 270);
-  --popover: oklch(0.99 0 0);
-  --popover-foreground: oklch(0.15 0.01 270);
-  --primary: oklch(0.45 0.2 250);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.95 0.01 270);
-  --secondary-foreground: oklch(0.15 0.01 270);
-  --muted: oklch(0.96 0.01 270);
-  --muted-foreground: oklch(0.45 0.02 270);
-  --accent: oklch(0.55 0.22 250);
-  --accent-foreground: oklch(0.99 0 0);
-  --highlight: oklch(0.65 0.25 280);
-  --highlight-foreground: oklch(0.99 0 0);
+  /* The MMK logo's own colours: white, ink #181918 and red. --primary is the closest red to the
+     logo's #ee2537 that keeps white text readable on it (4.6:1); --accent is the red used for text. */
+  --background: #ffffff;
+  --foreground: #181918;
+  --card: #f7f7f6;
+  --card-foreground: #181918;
+  --popover: #ffffff;
+  --popover-foreground: #181918;
+  --primary: #e32232;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0ee;
+  --secondary-foreground: #181918;
+  --muted: #f0f0ee;
+  --muted-foreground: #5c5d5b;
+  --accent: #d11a2a;
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.01 270);
-  --input: oklch(0.92 0.01 270);
-  --ring: oklch(0.55 0.22 250);
+  --border: #e4e4e1;
+  --input: #e4e4e1;
+  --ring: #d11a2a;
   --radius: 0.5rem;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -43,28 +42,25 @@
 }
 
 .dark {
-  /* Updated dark mode colors for better contrast and vibrant accents */
-  --background: oklch(0.12 0.02 250);
-  --foreground: oklch(0.92 0.01 270);
-  --card: oklch(0.15 0.02 250);
-  --card-foreground: oklch(0.92 0.01 270);
-  --popover: oklch(0.15 0.02 250);
-  --popover-foreground: oklch(0.92 0.01 270);
-  --primary: oklch(0.65 0.22 250);
-  --primary-foreground: oklch(0.12 0.02 250);
-  --secondary: oklch(0.22 0.02 250);
-  --secondary-foreground: oklch(0.92 0.01 270);
-  --muted: oklch(0.22 0.02 250);
-  --muted-foreground: oklch(0.65 0.02 270);
-  --accent: oklch(0.7 0.25 250);
-  --accent-foreground: oklch(0.12 0.02 250);
-  --highlight: oklch(0.75 0.28 280);
-  --highlight-foreground: oklch(0.12 0.02 250);
+  --background: #181918;
+  --foreground: #f4f4f2;
+  --card: #212221;
+  --card-foreground: #f4f4f2;
+  --popover: #212221;
+  --popover-foreground: #f4f4f2;
+  --primary: #e32232;
+  --primary-foreground: #ffffff;
+  --secondary: #2b2c2b;
+  --secondary-foreground: #f4f4f2;
+  --muted: #2b2c2b;
+  --muted-foreground: #a8a9a6;
+  --accent: #ff5a62;
+  --accent-foreground: #181918;
   --destructive: oklch(0.5 0.2 25);
   --destructive-foreground: oklch(0.92 0.01 270);
-  --border: oklch(0.25 0.02 250);
-  --input: oklch(0.22 0.02 250);
-  --ring: oklch(0.7 0.25 250);
+  --border: #383938;
+  --input: #383938;
+  --ring: #ff5a62;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -97,8 +93,6 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-highlight: var(--highlight);
-  --color-highlight-foreground: var(--highlight-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -134,6 +128,22 @@
 
 html {
   scroll-behavior: smooth;
+  /* keeps a section title clear of the fixed bar when a menu link jumps to it */
+  scroll-padding-top: 6rem;
+}
+
+/* The red blades of the logo slide in behind the letters, once. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-blades .logo-shard {
+    animation: blade-in 0.7s 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@keyframes blade-in {
+  from {
+    translate: var(--from);
+    opacity: 0;
+  }
 }
 
 ::-webkit-scrollbar {

@@ -1,9 +1,9 @@
 "use client"
 
-import type React from "react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { Menu, X, Globe } from "lucide-react"
+import { Logo } from "./logo"
 import { ThemeToggle } from "./theme-toggle"
 import { useLanguage } from "@/components/language-provider"
 import { Button } from "@/components/ui/button"
@@ -12,7 +12,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { language, setLanguage, t } = useLanguage()
+  const { setLanguage, t } = useLanguage()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,93 +22,50 @@ export function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault()
-    setMobileMenuOpen(false)
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" })
-    }
-  }
+  // same order as the page
+  const links = [
+    { href: "#about", label: t.nav.about },
+    { href: "#experience", label: t.nav.experience },
+    { href: "#projects", label: t.nav.projects },
+    { href: "#skills", label: t.nav.skills },
+    { href: "#certifications", label: t.nav.certifications },
+    { href: "#education", label: t.nav.education },
+    { href: "#contact", label: t.nav.contact },
+  ]
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 px-6 py-4 transition-all duration-300 ${
-        scrolled ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-sm" : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 px-6 py-4 transition-colors duration-300 ${
+        scrolled || mobileMenuOpen ? "bg-background border-b border-border" : "bg-transparent"
       }`}
     >
-      <div className="flex items-center justify-between max-w-7xl mx-auto">
-        <Link href="/" className="text-foreground text-xl font-semibold hover:text-accent transition-colors">
-          Mohamed Karkachi
+      <div className="flex items-center justify-between max-w-6xl mx-auto">
+        <Link
+          href="/"
+          className="flex items-center gap-3 text-foreground text-xl font-semibold whitespace-nowrap hover:text-accent transition-colors"
+        >
+          <Logo className="h-9 w-auto text-foreground" />
+          <span className="sr-only sm:not-sr-only lg:sr-only xl:not-sr-only">Mohamed Karkachi</span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
-          <Link
-            href="#about"
-            onClick={(e) => handleClick(e, "#about")}
-            className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium relative group"
-          >
-            {t.nav.about}
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300" />
-          </Link>
-
-          <Link
-            href="#education"
-            onClick={(e) => handleClick(e, "#education")}
-            className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium relative group"
-          >
-            {t.nav.education}
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300" />
-          </Link>
-
-          <Link
-            href="#skills"
-            onClick={(e) => handleClick(e, "#skills")}
-            className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium relative group"
-          >
-            {t.nav.skills}
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300" />
-          </Link>
-
-          <Link
-            href="#project"
-            onClick={(e) => handleClick(e, "#project")}
-            className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium relative group"
-          >
-            {t.nav.experience}
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300" />
-          </Link>
-
-          <Link
-            href="#personal-projects"
-            onClick={(e) => handleClick(e, "#personal-projects")}
-            className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium relative group"
-          >
-            {t.nav.projects}
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300" />
-          </Link>
-
-          <Link
-            href="#certifications"
-            onClick={(e) => handleClick(e, "#certifications")}
-            className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium relative group"
-          >
-            {t.nav.certifications}
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300" />
-          </Link>
-          <Link
-            href="#contact"
-            onClick={(e) => handleClick(e, "#contact")}
-            className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium relative group"
-          >
-            {t.nav.contact}
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300" />
-          </Link>
+        <div className="flex items-center gap-4 xl:gap-8">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium relative group"
+              >
+                {link.label}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-[width] duration-300" />
+              </a>
+            ))}
+          </div>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="w-9 px-0">
-                <Globe className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all" />
+                <Globe className="h-[1.2rem] w-[1.2rem]" />
                 <span className="sr-only">Toggle language</span>
               </Button>
             </DropdownMenuTrigger>
@@ -119,89 +76,32 @@ export function Navigation() {
           </DropdownMenu>
 
           <ThemeToggle />
-        </div>
 
-        <div className="flex md:hidden items-center gap-4">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="w-9 px-0">
-                <Globe className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all" />
-                <span className="sr-only">Toggle language</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => setLanguage("en")}>English</DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setLanguage("fr")}>Français</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="text-foreground hover:text-accent transition-colors"
+            className="lg:hidden text-foreground hover:text-accent transition-colors"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
-      <div
-        className={`md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-lg border-b border-border transition-all duration-300 overflow-hidden ${
-          mobileMenuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="flex flex-col gap-6 px-6 py-8">
-          <Link
-            href="#about"
-            onClick={(e) => handleClick(e, "#about")}
-            className="text-muted-foreground hover:text-foreground transition-all duration-300 text-base font-medium hover:translate-x-2"
-          >
-            {t.nav.about}
-          </Link>
-          <Link
-            href="#education"
-            onClick={(e) => handleClick(e, "#education")}
-            className="text-muted-foreground hover:text-foreground transition-all duration-300 text-base font-medium hover:translate-x-2"
-          >
-            {t.nav.education}
-          </Link>
-          <Link
-            href="#skills"
-            onClick={(e) => handleClick(e, "#skills")}
-            className="text-muted-foreground hover:text-foreground transition-all duration-300 text-base font-medium hover:translate-x-2"
-          >
-            {t.nav.skills}
-          </Link>
-          <Link
-            href="#project"
-            onClick={(e) => handleClick(e, "#project")}
-            className="text-muted-foreground hover:text-foreground transition-all duration-300 text-base font-medium hover:translate-x-2"
-          >
-            {t.nav.experience}
-          </Link>
-          <Link
-            href="#personal-projects"
-            onClick={(e) => handleClick(e, "#personal-projects")}
-            className="text-muted-foreground hover:text-foreground transition-all duration-300 text-base font-medium hover:translate-x-2"
-          >
-            {t.nav.projects}
-          </Link>
-          <Link
-            href="#certifications"
-            onClick={(e) => handleClick(e, "#certifications")}
-            className="text-muted-foreground hover:text-foreground transition-all duration-300 text-base font-medium hover:translate-x-2"
-          >
-            {t.nav.certifications}
-          </Link>
-          <Link
-            href="#contact"
-            onClick={(e) => handleClick(e, "#contact")}
-            className="text-muted-foreground hover:text-foreground transition-all duration-300 text-base font-medium hover:translate-x-2"
-          >
-            {t.nav.contact}
-          </Link>
+      {mobileMenuOpen && (
+        <div className="lg:hidden absolute top-full left-0 right-0 flex flex-col px-6 pb-6 bg-background border-b border-border animate-in fade-in slide-in-from-top-2 duration-200">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-3 text-muted-foreground hover:text-foreground transition-colors text-base font-medium"
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
-      </div>
+      )}
     </nav>
   )
 }

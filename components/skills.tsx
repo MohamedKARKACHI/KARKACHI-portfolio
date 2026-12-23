@@ -136,9 +136,9 @@ export function Skills() {
                 }`}
                 style={{ transitionDelay: `${700 + index * 80}ms` }}
               >
-                <div className="relative p-5 bg-card border border-border rounded-lg hover:border-highlight hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                <div className="relative p-5 bg-card border border-border rounded-lg hover:border-accent hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                   <span className="text-foreground font-medium text-sm">{skill}</span>
-                  <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-highlight/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                  <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 </div>
               </div>
             ))}
