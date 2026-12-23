@@ -40,11 +40,10 @@ export function downloadCV(t: typeof translations.en) {
     y += 3
   }
 
-  const entry = (title: string, aside: string, description: string, subtitle?: string) => {
+  const entry = (title: string, aside: string, description: string) => {
     room(20)
     doc.setFont("helvetica", "normal").setFontSize(9).setTextColor(GREY).text(aside, RIGHT, y, { align: "right" })
     write(title, { size: 10.5, bold: true })
-    if (subtitle) write(subtitle, { color: GREY })
     write(description)
     y += 3
   }
@@ -74,7 +73,7 @@ export function downloadCV(t: typeof translations.en) {
 
   heading(t.about.experienceTitle)
   for (const job of t.about.experience) {
-    entry(job.title, job.period, job.description, job.company)
+    entry(`${job.title}, ${job.company}`, job.period, job.description)
     for (const { title, points } of job.works ?? []) {
       room(14)
       write(title, { bold: true, color: RED, gap: 0.5 })
@@ -84,8 +83,8 @@ export function downloadCV(t: typeof translations.en) {
   }
 
   heading(t.about.projectsTitle)
-  // the first group is the Altarys work, told with the job above
-  for (const group of t.about.projectGroups.slice(1)) {
+  // the first two groups are told with the experience above
+  for (const group of t.about.projectGroups.slice(2)) {
     for (const project of group.items) {
       entry(project.title, group.title, `${project.description} ${project.technologies.join(", ")}.`)
     }

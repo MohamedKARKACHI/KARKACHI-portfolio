@@ -83,7 +83,7 @@ const skills = {
   tools: ["Git", "GitHub", "VS Code", "Xcode", "UML", "Photoshop", "Illustrator"],
 }
 
-// The screens that slide past in each part of the Altarys work.
+// The screens that slide past in each part of the work.
 const screens = {
   crm: ["crm-6", "crm-2", "crm-3", "crm-4", "crm-5", "crm-1", "crm-7", "crm-8"],
   homes: ["vertex-1", "mountain-2", "vertex-site", "mountain-3", "vertex-2", "quai-site", "mountain-1", "quai-1"],
@@ -115,7 +115,7 @@ export const translations = {
       statement: [
         "I am a software developer",
         "in Marrakech. I trained as an engineer at EMSI, finished with an internship at HPS, and I am an Oracle Certified Professional",
-        "in Java. For five months I have been at Altarys Group Immo, working on its CRM, building its apps and websites and bringing in its leads. My two personal iPhone apps",
+        "in Java. For five months I have been at Altarys Group Immo, working on its CRM and building its apps and websites. I also do lead generation. My two personal iPhone apps",
         "are live on the App Store.",
       ],
       experienceTitle: "Professional Experience",
@@ -131,7 +131,7 @@ export const translations = {
           title: "Full Stack & Mobile Developer",
           company: "Altarys Group Immo",
           description:
-            "A real-estate developer in Marrakech. In five months I have worked on its CRM with the team, built the apps and websites that show its homes in 3D, and made the landing pages that bring in leads. Technologies: Spring Boot, Angular, PostgreSQL, SwiftUI, Node.js, Three.js, Astro.",
+            "A real-estate developer in Marrakech. In five months I have worked on its CRM with the team, and built the apps and websites that show its homes in 3D. Technologies: Spring Boot, Angular, PostgreSQL, SwiftUI, Node.js, Three.js.",
           works: [
             {
               mark: "CRM",
@@ -161,11 +161,20 @@ export const translations = {
               ],
               screens: screens.homes,
             },
+          ],
+        },
+        {
+          mark: "LEADS",
+          period: "External project",
+          title: "Lead generation",
+          company: "Les Jardins d’Assiya",
+          description:
+            "The reservation site of an estate of eight villas with private pools: 3D tour, plans and film. Technologies: Astro, Tailwind CSS, Three.js.",
+          works: [
             {
               mark: "LEADS",
-              title: "Lead generation",
-              description:
-                "Landing pages made for ads, that turn a click into a WhatsApp conversation. The latest one sells the eight villas of Les Jardins d’Assiya.",
+              title: "A landing page made for ads",
+              description: "It turns a click into a WhatsApp conversation.",
               points: [
                 ["Audience", "Three versions of the page, each in French, English and Arabic"],
                 ["Tracking", "A reference in every request says which version it came from"],
@@ -232,6 +241,11 @@ export const translations = {
               description:
                 "Website of a 57-apartment residence: 3D model of the building, live availability, floor plans and brochure.",
             },
+          ],
+        },
+        {
+          title: "External project",
+          items: [
             {
               ...projects.assiya,
               title: "Les Jardins d’Assiya",
@@ -369,7 +383,7 @@ export const translations = {
       statement: [
         "Je suis développeur logiciel",
         "à Marrakech. J’ai suivi le cycle ingénieur de l’EMSI, terminé par un stage chez HPS, et je suis Oracle Certified Professional",
-        "en Java. Depuis cinq mois je suis chez Altarys Group Immo : je travaille sur son CRM, je réalise ses applications et ses sites web, et je lui apporte des leads. Mes deux applications iPhone personnelles",
+        "en Java. Depuis cinq mois je suis chez Altarys Group Immo : je travaille sur son CRM et je réalise ses applications et ses sites web. Je fais aussi de la génération de leads. Mes deux applications iPhone personnelles",
         "sont en ligne sur l’App Store.",
       ],
       experienceTitle: "Expériences Professionnelles",
@@ -384,7 +398,7 @@ export const translations = {
           title: "Développeur Full Stack & Mobile",
           company: "Altarys Group Immo",
           description:
-            "Un promoteur immobilier de Marrakech. En cinq mois, j’ai travaillé sur son CRM avec l’équipe, réalisé les applications et les sites qui montrent ses logements en 3D, et créé les landing pages qui apportent des leads. Technologies : Spring Boot, Angular, PostgreSQL, SwiftUI, Node.js, Three.js, Astro.",
+            "Un promoteur immobilier de Marrakech. En cinq mois, j’ai travaillé sur son CRM avec l’équipe, et réalisé les applications et les sites qui montrent ses logements en 3D. Technologies : Spring Boot, Angular, PostgreSQL, SwiftUI, Node.js, Three.js.",
           works: [
             {
               mark: "CRM",
@@ -414,11 +428,20 @@ export const translations = {
               ],
               screens: screens.homes,
             },
+          ],
+        },
+        {
+          mark: "LEADS",
+          period: "Projet externe",
+          title: "Génération de leads",
+          company: "Les Jardins d’Assiya",
+          description:
+            "Le site de réservation d’un domaine de huit villas avec piscines privées : visite en 3D, plans et film. Technologies : Astro, Tailwind CSS, Three.js.",
+          works: [
             {
               mark: "LEADS",
-              title: "Génération de leads",
-              description:
-                "Des landing pages faites pour la publicité, qui transforment un clic en conversation WhatsApp. La dernière vend les huit villas des Jardins d’Assiya.",
+              title: "Une landing page faite pour la publicité",
+              description: "Elle transforme un clic en conversation WhatsApp.",
               points: [
                 ["Public", "Trois versions de la page, chacune en français, en anglais et en arabe"],
                 ["Suivi", "Une référence dans chaque demande dit de quelle version elle vient"],
@@ -485,6 +508,11 @@ export const translations = {
               description:
                 "Site d’une résidence de 57 appartements : maquette 3D de l’immeuble, disponibilités en direct, plans et brochure.",
             },
+          ],
+        },
+        {
+          title: "Projet externe",
+          items: [
             {
               ...projects.assiya,
               title: "Les Jardins d’Assiya",
