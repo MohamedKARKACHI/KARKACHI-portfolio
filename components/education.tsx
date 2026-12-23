@@ -31,7 +31,7 @@ export function Education() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="education" className="relative py-24 px-6 md:px-12 bg-background">
+    <section ref={sectionRef} id="education" className="relative py-24 bg-background">
       <div className="max-w-6xl mx-auto">
         <div
           className={`mb-16 transition-all duration-1000 ${

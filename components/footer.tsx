@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { Logo } from "./logo"
 import { useLanguage } from "@/components/language-provider"
 
 export function Footer() {
@@ -30,16 +31,16 @@ export function Footer() {
   }, [])
 
   return (
-    <footer ref={footerRef} className="relative py-8 px-6 md:px-12 bg-muted/30 border-t border-border">
+    <footer ref={footerRef} className="relative py-8 px-6 bg-muted/30 border-t border-border">
       <div
         className={`max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 transition-all duration-1000 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}
       >
-        <p className="text-muted-foreground text-sm hover:text-foreground transition-colors duration-300">
-          © 2025 Mohammed Karkachi. {t.footer.rights}
+        <p className="flex items-center gap-3 text-muted-foreground text-sm">
+          <Logo className="h-8 w-auto text-foreground" />© Mohamed Karkachi. {t.footer.rights}
         </p>
-        <p className="text-muted-foreground text-sm hover:text-foreground transition-colors duration-300">
+        <p className="text-muted-foreground text-sm">
           {t.footer.builtWith}
         </p>
       </div>
