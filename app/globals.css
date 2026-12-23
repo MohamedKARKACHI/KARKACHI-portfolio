@@ -126,26 +126,6 @@
   }
 }
 
-html {
-  scroll-behavior: smooth;
-  /* keeps a section title clear of the fixed bar when a menu link jumps to it */
-  scroll-padding-top: 6rem;
-}
-
-/* The red blades of the logo slide in behind the letters, once. */
-@media (prefers-reduced-motion: no-preference) {
-  .logo-blades .logo-shard {
-    animation: blade-in 0.7s 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-}
-
-@keyframes blade-in {
-  from {
-    translate: var(--from);
-    opacity: 0;
-  }
-}
-
 ::-webkit-scrollbar {
   width: 8px;
 }

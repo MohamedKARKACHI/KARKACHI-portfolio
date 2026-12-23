@@ -1,92 +1,99 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { GraduationCap, Calendar, MapPin, BookOpen } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+import { clamp, onFrame, useNear } from "@/lib/motion"
+import type { Project } from "@/lib/translations"
+
+const conferences = [
+  { title: "COCIA", date: "2025-04" },
+  { title: "EMSISTE INNOV", date: "2025-05" },
+  { title: "AISEC", date: "2025-05" },
+]
 
 export function Education() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
-  const { t } = useLanguage()
+  const [section, near] = useNear<HTMLElement>("100% 0px")
+  const preview = useRef<HTMLDivElement>(null)
+  const [pointed, setPointed] = useState<string>()
+  const { language, t } = useLanguage()
+  const academic: { title: string; items: Project[] } = t.about.projectGroups[2]
 
+  // the picture of the project under the cursor follows it, leaning into the movement
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1 },
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
+    const cursor = { x: 0, y: 0 }
+    const place = { x: 0, y: 0 }
+    const move = (event: PointerEvent) => Object.assign(cursor, { x: event.clientX, y: event.clientY })
+    window.addEventListener("pointermove", move)
+    const stop = onFrame(() => {
+      const dx = cursor.x - place.x
+      const dy = cursor.y - place.y
+      if (Math.abs(dx) + Math.abs(dy) < 0.5) return
+      place.x += dx * 0.14
+      place.y += dy * 0.14
+      preview.current!.style.transform = `translate3d(${place.x.toFixed(1)}px, ${place.y.toFixed(1)}px, 0) translate(-50%, -112%) rotate(${clamp(dx * 0.08, -8, 8).toFixed(1)}deg)`
+    })
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current)
-      }
+      stop()
+      window.removeEventListener("pointermove", move)
     }
   }, [])
 
+  const month = new Intl.DateTimeFormat(language, { month: "short", year: "numeric", timeZone: "UTC" })
+
   return (
-    <section ref={sectionRef} id="education" className="relative py-24 bg-background">
-      <div className="max-w-6xl mx-auto">
-        <div
-          className={`mb-16 transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-3">{t.education.title}</h2>
-          <p className="text-lg text-muted-foreground">{t.education.subtitle}</p>
-        </div>
+    <section className="studies" id="education" ref={section}>
+      <h2 className="title title--small">{t.nav.education}</h2>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {t.education.items.map((edu, index) => (
-            <div
-              key={index}
-              className={`group relative transition-all duration-1000 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-              }`}
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
-              <div className="relative h-full p-6 bg-card border border-border rounded-xl hover:border-accent hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                {/* Degree and field header */}
-                <div className="flex items-start gap-4 mb-6">
-                  <div className="p-2.5 rounded-lg bg-accent/10 text-accent flex-shrink-0">
-                    <GraduationCap className="w-5 h-5" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-lg font-bold text-foreground mb-1 group-hover:text-accent transition-colors duration-300">
-                      {edu.degree}
-                    </h3>
-                    <p className="text-sm text-accent font-medium">{edu.field}</p>
-                  </div>
-                </div>
+      <h3>{t.education.degrees}</h3>
+      <ul>
+        {t.education.items.map(({ degree, school, field, period }) => (
+          <li key={degree}>
+            <b>{degree}</b>
+            <span>
+              {school}
+              <small>{field}</small>
+            </span>
+            <em>{period}</em>
+          </li>
+        ))}
+      </ul>
 
-                {/* Information section */}
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3 text-muted-foreground">
-                    <BookOpen className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm">{edu.school}</span>
-                  </div>
-                  <div className="flex items-start gap-3 text-muted-foreground">
-                    <MapPin className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm">{edu.location}</span>
-                  </div>
-                  <div className="flex items-center gap-3 text-muted-foreground">
-                    <Calendar className="w-4 h-4 flex-shrink-0" />
-                    <span className="text-sm font-medium">{edu.period}</span>
-                  </div>
-                </div>
+      <h3>{academic.title}</h3>
+      <ul onPointerLeave={() => setPointed(undefined)}>
+        {academic.items.map(({ title, description, technologies, website, code, picture }) => (
+          <li key={title} onPointerEnter={() => setPointed(picture)}>
+            <b>{title}</b>
+            <span>
+              {description}
+              <small>{technologies.join(", ")}</small>
+            </span>
+            {(website || code) && (
+              <a className="button button--line" href={website ?? code} target="_blank" rel="noopener noreferrer">
+                {website ? t.about.website : t.about.code} <span aria-hidden>↗</span>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
 
-                {/* Hover background effect */}
-                <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-              </div>
-            </div>
-          ))}
-        </div>
+      <h3>{t.education.conferences}</h3>
+      <ul className="studies__row">
+        {conferences.map(({ title, date }) => (
+          <li key={title}>
+            <b>{title}</b>
+            <em>{month.format(new Date(date))}</em>
+          </li>
+        ))}
+      </ul>
+
+      <div className={`studies__preview ${pointed ? "is-on" : ""}`} ref={preview} aria-hidden>
+        {near &&
+          academic.items.map(
+            ({ picture }) =>
+              picture && (
+                <img key={picture} src={`/projects/${picture}.webp`} alt="" className={picture === pointed ? "is-on" : ""} />
+              ),
+          )}
       </div>
     </section>
   )
