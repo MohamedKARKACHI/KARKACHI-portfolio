@@ -1,109 +1,86 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { getSupabaseBrowserClient } from "@/lib/supabase/client"
-
-// Fallback projects data from CV
-const FALLBACK_PROJECTS = [
-  {
-    id: 1,
-    title: "Stagiaire en Développeur Full Stack",
-    company: "Z.H MAC Negos",
-    period: "Juil. 2025 – Sept. 2025",
-    description:
-      "Création de 86 API REST sécurisées et performantes avec authentification, filtres, cache et logging complet. Conception d’une architecture back-end optimisée, scalable et prête pour la production.",
-    technologies: ["Java", "Spring Boot", "Spring Security", "JWT", "MySQL"],
-    order_index: 1,
-  },
-  {
-    id: 2,
-    title: "Stagiaire en Développeur Full Stack",
-    company: "FIZAZI & ASSOCIES",
-    period: "Juil. 2024 – Sept. 2024",
-    description:
-      "Conception, développement et configuration d'une application web pour gérer les fichiers Excel, fournir des tableaux et des statistiques avec des calculs, ainsi que l'exportation des résultats sous format Excel ou Word.",
-    technologies: ["REACT JS", "MONGO DB", "Excel", "MERN STACK"],
-    order_index: 2,
-  },
-  {
-    id: 3,
-    title: "Stagiaire en Développeur Full Stack",
-    company: "Ciment du Maroc",
-    period: "Juil. 2023 – Août 2023",
-    description:
-      "Conception, Développement et Configuration d'une application Desktop pour gérer les réclamations et les réponses des employés.",
-    technologies: ["PowerApp", "PowerBI", "Excel", "SQLserver"],
-    order_index: 3,
-  },
-]
+import { Fragment, useEffect, useRef, useState } from "react"
+import { useLanguage } from "@/components/language-provider"
+import { useNear } from "@/lib/motion"
+import type { Project } from "@/lib/translations"
 
 export function Projects() {
-  const [isVisible, setIsVisible] = useState(false)
-  const [selectedProject, setSelectedProject] = useState<any>(null)
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [projects, setProjects] = useState<any[]>([])
-  const [loading, setLoading] = useState(true)
-  const sectionRef = useRef<HTMLElement>(null)
+  const [section, near] = useNear<HTMLElement>("-25% 0px")
+  const [picked, setPicked] = useState(0)
+  const [shown, setShown] = useState(0)
+  const swap = useRef<number>()
+  const { t } = useLanguage()
 
+  // the academic projects, third group, are listed with the studies
+  const projects = t.about.projectGroups
+    .slice(0, 2)
+    .flatMap((group) => group.items.map((project: Project) => ({ ...project, group: group.title })))
+  const project = projects[shown]
+
+  // once the section is on screen, fetch the other pictures so a click changes them at once
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1 },
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
+    if (!near) return
+    for (const { picture } of projects) {
+      for (const name of [picture, `${picture}-1`]) new Image().src = `/projects/${name}.webp`
     }
+  }, [near])
 
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current)
-      }
-    }
-  }, [])
-
-  useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        console.log("Fetching projects from Supabase")
-        const supabase = getSupabaseBrowserClient()
-
-        if (!supabase) {
-          console.log("Supabase not available, using fallback projects")
-          setProjects(FALLBACK_PROJECTS.sort((a, b) => a.order_index - b.order_index))
-          setLoading(false)
-          return
-        }
-
-        const { data, error } = await supabase.from("projects").select("*").order("order_index")
-
-        if (error) {
-          console.error("Supabase error:", error.message)
-          // Use fallback data on error
-          setProjects(FALLBACK_PROJECTS.sort((a, b) => a.order_index - b.order_index))
-        } else {
-          console.log("Projects fetched successfully:", data)
-          setProjects(data || [])
-        }
-      } catch (error: any) {
-        console.error("Error fetching projects:", error?.message || error)
-        // Use fallback data on error
-        setProjects(FALLBACK_PROJECTS.sort((a, b) => a.order_index - b.order_index))
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchProjects()
-  }, [])
-
-  const handleProjectClick = (project: any) => {
-    console.log("Project clicked:", project)
+  // the phone slides back behind the picture, the project changes, the phone comes out again
+  const pick = (index: number) => {
+    setPicked(index)
+    window.clearTimeout(swap.current)
+    swap.current = window.setTimeout(() => setShown(index), 420)
   }
 
-  return null
+  return (
+    <section className="work" id="projects" ref={section}>
+      <h2 className="title">{t.projects.title}</h2>
+      <div className="work__names">
+        {projects.map(({ title, group }, i) => (
+          <Fragment key={title}>
+            {group !== projects[i - 1]?.group && <p>{group}</p>}
+            <button aria-pressed={i === picked} onClick={() => pick(i)}>
+              {title}
+            </button>
+          </Fragment>
+        ))}
+      </div>
+
+      <div className={`work__project ${near && picked === shown ? "is-open" : ""}`}>
+        <div className="work__stage">
+          <img className="work__phone" src={`/projects/${project.picture}-1.webp`} alt="" loading="lazy" />
+          <img
+            className="work__cover"
+            key={project.picture}
+            src={`/projects/${project.picture}.webp`}
+            alt={project.title}
+            loading="lazy"
+          />
+        </div>
+        <div className="work__info" aria-live="polite">
+          <p className="work__group">{project.group}</p>
+          <h3>{project.title}</h3>
+          <p className="work__text">{project.description}</p>
+          <ul className="work__tech">
+            {project.technologies.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+          <div className="work__links">
+            {project.appStore && (
+              <a className="button" href={project.appStore} target="_blank" rel="noopener noreferrer">
+                App Store <span aria-hidden>↗</span>
+              </a>
+            )}
+            {project.website && (
+              <a className="button button--line" href={project.website} target="_blank" rel="noopener noreferrer">
+                {t.about.website} <span aria-hidden>↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
 }

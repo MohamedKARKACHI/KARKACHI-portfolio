@@ -3,7 +3,7 @@ import type { translations } from "@/lib/translations"
 
 const LEFT = 18
 const RIGHT = 192
-const BOTTOM = 282
+const BOTTOM = 286
 const INK = "#181918"
 const GREY = "#5c5d5b"
 const RED = "#d11a2a"
@@ -20,7 +20,7 @@ export function downloadCV(t: typeof translations.en) {
     }
   }
 
-  const write = (text: string, { size = 9.5, bold = false, color = INK, gap = 0, left = LEFT } = {}) => {
+  const write = (text: string, { size = 9, bold = false, color = INK, gap = 0, left = LEFT } = {}) => {
     const setStyle = () => doc.setFont("helvetica", bold ? "bold" : "normal").setFontSize(size).setTextColor(color)
     setStyle()
     for (const line of doc.splitTextToSize(text, RIGHT - left - 2)) {
@@ -49,6 +49,15 @@ export function downloadCV(t: typeof translations.en) {
     y += 3
   }
 
+  // a name on the left, what it is on the right
+  const row = (name: string, text: string) => {
+    room(10)
+    const top = y
+    write(name, { bold: true })
+    y = top
+    write(text, { left: LEFT + 38, gap: 0.5 })
+  }
+
   write("KARKACHI MOHAMED", { size: 22, bold: true })
   write(t.about.role, { size: 12, color: RED, gap: 1 })
   write("Marrakech  |  +212 619-176173  |  karkachimohamed045@gmail.com", { color: GREY })
@@ -58,13 +67,25 @@ export function downloadCV(t: typeof translations.en) {
   })
 
   heading(t.nav.about)
-  write(t.about.description, { gap: 3 })
+  write(t.about.statement.join(" "), { gap: 3 })
+
+  heading(t.nav.certifications)
+  entry("Oracle Certified Professional, Java SE 17 Developer", "2025", t.certifications.oracle)
 
   heading(t.about.experienceTitle)
-  for (const job of t.about.experience) entry(job.title, job.period, job.description, job.company)
+  for (const job of t.about.experience) {
+    entry(job.title, job.period, job.description, job.company)
+    for (const { title, points } of job.works ?? []) {
+      room(14)
+      write(title, { bold: true, color: RED, gap: 0.5 })
+      for (const [name, detail] of points) row(name, detail)
+      y += 2.5
+    }
+  }
 
   heading(t.about.projectsTitle)
-  for (const group of t.about.projectGroups) {
+  // the first group is the Altarys work, told with the job above
+  for (const group of t.about.projectGroups.slice(1)) {
     for (const project of group.items) {
       entry(project.title, group.title, `${project.description} ${project.technologies.join(", ")}.`)
     }
@@ -74,13 +95,7 @@ export function downloadCV(t: typeof translations.en) {
   for (const item of t.education.items) entry(item.degree, item.period, `${item.school}, ${item.field}`)
 
   heading(t.about.skillsTitle)
-  for (const { category, skills } of t.about.skillCategories) {
-    room(10)
-    const top = y
-    write(category, { bold: true })
-    y = top
-    write(skills.join(", "), { left: LEFT + 38, gap: 0.6 })
-  }
+  for (const { category, skills } of t.about.skillCategories) row(category, skills.join(", "))
 
   doc.save("Karkachi_Mohamed_CV.pdf")
 }

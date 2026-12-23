@@ -1,86 +1,64 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { ArrowDown, Download } from "lucide-react"
-import { Logo } from "./logo"
+import { useRef } from "react"
+import { BlackHole } from "./black-hole"
 import { useLanguage } from "@/components/language-provider"
+import { clamp, useBox } from "@/lib/motion"
 
+// Pinned while the page scrolls: the camera dives into the black hole until its red fills the screen.
 export function Hero() {
-  const [isVisible, setIsVisible] = useState(false)
+  const section = useRef<HTMLElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const copy = useRef<HTMLDivElement>(null)
+  const dive = useRef(0)
   const { t } = useLanguage()
 
-  useEffect(() => {
-    setIsVisible(true)
-  }, [])
+  useBox(section, (box) => {
+    const screenHeight = stage.current!.clientHeight
+    dive.current = clamp(-box.top / Math.max(1, box.height - screenHeight))
+    stage.current!.style.setProperty("--dive", dive.current.toFixed(4))
+    copy.current!.toggleAttribute("inert", dive.current > 0.16)
+  })
 
   return (
-    <section className="min-h-screen grid lg:grid-cols-[3fr_2fr] items-center content-center gap-10 lg:gap-16 pt-28 pb-16">
-      <div className="space-y-6">
-        <div
-          className={`transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-          style={{ transitionDelay: "100ms" }}
-        >
-          <p className="text-accent text-base md:text-lg font-medium">{t.hero.greeting}</p>
-        </div>
-
-        <div
-          className={`transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-          style={{ transitionDelay: "200ms" }}
-        >
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight">KARKACHI MOHAMED</h1>
-        </div>
-
-        <div
-          className={`transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-          style={{ transitionDelay: "300ms" }}
-        >
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-muted-foreground leading-tight">
-            {t.hero.role}
-          </h2>
-        </div>
-
-        <div
-          className={`transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-          style={{ transitionDelay: "400ms" }}
-        >
-          <p className="text-lg md:text-xl text-foreground max-w-2xl leading-relaxed text-pretty mt-6">{t.hero.description}</p>
-        </div>
-
-        <div
-          className={`transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-          style={{ transitionDelay: "500ms" }}
-        >
-          <div className="flex flex-wrap gap-4 mt-8">
-            <a
-              href="#contact"
-              className="w-full sm:w-auto justify-center px-7 py-3.5 bg-primary border-2 border-primary text-primary-foreground rounded-lg hover:bg-foreground hover:border-foreground hover:text-background transition-colors duration-300 font-medium flex items-center gap-2 group"
-            >
-              {t.hero.contactMe}
-              <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
+    <section className="hero" id="top" ref={section}>
+      <div className="hero__stage" ref={stage}>
+        <BlackHole dive={dive} />
+        <div className="hero__shade" aria-hidden />
+        <div className="hero__copy" ref={copy}>
+          <h1 className="hero__name">
+            <span>
+              <span>Mohamed</span>
+            </span>{" "}
+            <span>
+              <span>Karkachi</span>
+            </span>
+          </h1>
+          <div className="hero__side">
+            <p className="hero__role">{t.hero.role}</p>
+            <p>{t.hero.description}</p>
+            <a className="hero__certified" href="#certifications">
+              <img src="/projects/oracle-medal.webp" alt="" />
+              {t.hero.certified}
             </a>
-
-            <button
-              onClick={() => import("@/lib/cv").then(({ downloadCV }) => downloadCV(t))}
-              className="w-full sm:w-auto justify-center px-7 py-3.5 border-2 border-foreground text-foreground rounded-lg hover:bg-foreground hover:text-background transition-colors duration-300 font-medium flex items-center gap-2 group"
-            >
-              {t.hero.downloadCv}
-              <Download className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
-            </button>
+            <div className="hero__actions">
+              <a href="#contact" className="button">
+                {t.hero.contactMe}
+              </a>
+              <button
+                className="button button--line"
+                onClick={() => import("@/lib/cv").then(({ downloadCV }) => downloadCV(t))}
+              >
+                {t.hero.downloadCv}
+              </button>
+            </div>
           </div>
         </div>
+        <svg className="hero__down" viewBox="0 0 24 24" aria-hidden>
+          <path d="M12 4v15m-6-6 6 6 6-6" />
+        </svg>
+        <div className="hero__flood" aria-hidden />
       </div>
-
-      <Logo full className="logo-blades w-64 sm:w-80 lg:w-full mx-auto text-foreground" />
     </section>
   )
 }
