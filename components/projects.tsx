@@ -12,7 +12,7 @@ export function Projects() {
   const swap = useRef<number>()
   const { t } = useLanguage()
 
-  // the academic projects, last group, are listed with the studies
+  // the last group is a list of its own, below
   const projects = t.about.projectGroups
     .slice(0, -1)
     .flatMap((group) => group.items.map((project: Project) => ({ ...project, group: group.title })))

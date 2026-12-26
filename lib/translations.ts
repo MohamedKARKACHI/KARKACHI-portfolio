@@ -1,3 +1,6 @@
+// WhatsApp and calls
+export const PHONE = "+212 7 81 21 20 47"
+
 export type Project = {
   title: string
   description: string
@@ -73,14 +76,14 @@ const projects = {
 
 const skills = {
   languages: ["Java", "TypeScript", "JavaScript", "Swift", "Python", "PHP", "C++", "SQL"],
-  frontend: ["React", "Next.js", "Angular", "Astro", "Three.js", "Tailwind CSS", "HTML", "CSS"],
+  frontend: ["React", "Next.js", "Angular", "Astro", "Three.js", "Tailwind CSS"],
   mobile: ["SwiftUI", "WidgetKit", "Capacitor", "React Native", "Expo"],
   backend: ["Spring Boot", "Node.js", "Express", "Nest.js", "Laravel", "Django"],
   databases: ["PostgreSQL", "MySQL", "MongoDB", "MariaDB", "SQL Server", "Elasticsearch"],
   cloud: ["Docker", "Kubernetes", "AWS", "Azure", "Heroku", "Vercel"],
   testing: ["Cypress", "Playwright", "JUnit"],
   leads: ["Landing pages", "SEO", "UTM tracking", "Meta Pixel", "Google Ads tags", "WhatsApp Business"],
-  tools: ["Git", "GitHub", "VS Code", "Xcode", "UML", "Photoshop", "Illustrator"],
+  tools: ["Git", "Xcode", "Photoshop", "Illustrator"],
 }
 
 // The screens that slide past in each part of the work.
@@ -107,15 +110,14 @@ export const translations = {
         "I build business software, iPhone apps and websites, and the landing pages that bring in leads.",
       certified: "Oracle Certified Professional, Java SE 17",
       downloadCv: "Download CV",
-      contactMe: "Contact Me",
     },
     about: {
       role: "Full Stack & Mobile Developer, Software Test & Quality Engineer",
       // one text in four parts: about.tsx puts his photo, the Oracle medal and the icons of his two apps between them
       statement: [
-        "I am a software developer",
-        "in Marrakech. I trained as an engineer at EMSI, finished with an internship at HPS, and I am an Oracle Certified Professional",
-        "in Java. I have a permanent, full-time job at Altarys Group Immo: I work on its CRM and build its apps and websites. I also do lead generation. My two personal iPhone apps",
+        "I design and build software",
+        "in Marrakech: the CRM a company runs on, the app its clients carry, the landing page that brings them in. I am an Oracle Certified Professional",
+        "in Java. Among the companies I have worked with: Altarys Group Immo and HPS. Among my apps, Karkachi Phone and Bousseta Couture",
         "are live on the App Store.",
       ],
       experienceTitle: "Professional Experience",
@@ -126,7 +128,7 @@ export const translations = {
       experience: [
         {
           mark: "2026",
-          period: "Aug. 2026 – Present, permanent full-time",
+          period: "Since 2026",
           title: "Full Stack & Mobile Developer",
           company: "Altarys Group Immo",
           description:
@@ -184,32 +186,32 @@ export const translations = {
           ],
         },
         {
-          period: "Mar. 2026 – Aug. 2026",
-          title: "Software Test & Quality Intern (final-year project)",
+          period: "2026",
+          title: "Test automation",
           company: "HPS",
           description:
-            "Automated end-to-end non-regression tests for the PowerCARD payment platform, and built a dashboard that writes the test scripts with AI: a new test takes 3 to 5 minutes instead of 30 to 60. Technologies: Cypress, React, Node.js, SQLite, Docker.",
+            "End-to-end non-regression tests for the PowerCARD payment platform, and a dashboard that writes the test scripts with AI: a new test takes 3 to 5 minutes instead of 30 to 60. Technologies: Cypress, React, Node.js, SQLite, Docker.",
         },
         {
-          period: "July 2025 – Sept. 2025",
-          title: "Full Stack Developer Intern",
+          period: "2025",
+          title: "Back end and APIs",
           company: "Z.H MAC Negos",
           description:
-            "Created 86 secure REST APIs with authentication, filters, cache, and complete logging. Designed an optimized, scalable back-end architecture ready for production. Technologies: Java, Spring Boot, Spring Security, JWT, MySQL.",
+            "A back end ready for production: 86 secure REST APIs, with authentication, filters, cache and complete logging. Technologies: Java, Spring Boot, Spring Security, JWT, MySQL.",
         },
         {
-          period: "July 2024 – Sept. 2024",
-          title: "Full Stack Developer Intern",
+          period: "2024",
+          title: "Web application",
           company: "FIZAZI & ASSOCIES",
           description:
-            "Designed, developed, and configured a web application to manage Excel files, providing tables and statistics with calculations, as well as exporting results in Excel or Word format. Dashboards allow visualization of results. Technologies: React.js, MongoDB, Excel, MERN Stack.",
+            "The firm’s Excel files in one web application: calculations, tables and statistics, dashboards, and results exported to Excel or Word. Technologies: React.js, MongoDB, Excel, MERN Stack.",
         },
         {
-          period: "July 2023 – Aug. 2023",
-          title: "Full Stack Developer Intern",
+          period: "2023",
+          title: "Desktop application",
           company: "Ciment du Maroc",
           description:
-            "Designed, Developed, and Configured a Desktop application to manage employee complaints and responses. Technologies: Power Apps, Power BI, Excel, SQL Server.",
+            "The employees’ complaints and the answers given to them, followed in one application. Technologies: Power Apps, Power BI, Excel, SQL Server.",
         },
       ],
       projectGroups: [
@@ -277,7 +279,7 @@ export const translations = {
           ],
         },
         {
-          title: "Academic projects",
+          title: "Other projects",
           items: [
             {
               ...projects.busTracking,
@@ -320,7 +322,7 @@ export const translations = {
       text: "A CRM, a phone shop, a couture atelier, a riad, villas to visit in 3D.",
     },
     projects: {
-      title: "Apps and websites",
+      title: "Among my apps and websites",
     },
     certifications: {
       verify: "See the certificate",
@@ -338,21 +340,20 @@ export const translations = {
           field: "Computer Science and Networks",
           school: "EMSI, Marrakech",
           location: "Marrakech, Morocco",
-          period: "2023 - 2026",
         },
         {
           degree: "Specialized Technician Diploma",
           field: "Digital Infrastructure Option Cloud Computing",
           school: "OFPPT, SYBANTIC",
           location: "Marrakech, Morocco",
-          period: "2021 - 2023",
         },
       ],
     },
     contact: {
       title: "Let’s talk",
       description:
-        "Have a website, a mobile app or a business tool to build, or leads to bring in? Write to me and let’s talk about it.",
+        "Have a website, a mobile app or a business tool to build, or leads to bring in? Write to me on WhatsApp and let’s talk about it.",
+      message: "Hello Mohamed, I saw your portfolio.",
     },
     footer: {
       rights: "All rights reserved.",
@@ -375,14 +376,13 @@ export const translations = {
         "Je réalise des logiciels de gestion, des applications iPhone et des sites web, et les landing pages qui apportent des leads.",
       certified: "Oracle Certified Professional, Java SE 17",
       downloadCv: "Télécharger CV",
-      contactMe: "Me Contacter",
     },
     about: {
       role: "Développeur Full Stack & Mobile, Ingénieur Test & Qualité Logicielle",
       statement: [
-        "Je suis développeur logiciel",
-        "à Marrakech. J’ai suivi le cycle ingénieur de l’EMSI, terminé par un stage chez HPS, et je suis Oracle Certified Professional",
-        "en Java. Je suis en CDI à temps plein chez Altarys Group Immo : je travaille sur son CRM et je réalise ses applications et ses sites web. Je fais aussi de la génération de leads. Mes deux applications iPhone personnelles",
+        "Je conçois et je développe des logiciels",
+        "à Marrakech : le CRM d’une société, l’application que ses clients ont en poche, la landing page qui les amène. Je suis Oracle Certified Professional",
+        "en Java. Parmi les sociétés avec lesquelles j’ai travaillé : Altarys Group Immo et HPS. Parmi mes applications, Karkachi Phone et Bousseta Couture",
         "sont en ligne sur l’App Store.",
       ],
       experienceTitle: "Expériences Professionnelles",
@@ -393,7 +393,7 @@ export const translations = {
       experience: [
         {
           mark: "2026",
-          period: "Août 2026 – Présent, CDI à temps plein",
+          period: "Depuis 2026",
           title: "Développeur Full Stack & Mobile",
           company: "Altarys Group Immo",
           description:
@@ -451,32 +451,32 @@ export const translations = {
           ],
         },
         {
-          period: "Mars 2026 – Août 2026",
-          title: "Stagiaire Test & Qualité Logicielle (PFE)",
+          period: "2026",
+          title: "Automatisation des tests",
           company: "HPS",
           description:
-            "Automatisation des tests de non-régression de bout en bout de la plateforme de paiement PowerCARD, et réalisation d’un tableau de bord qui écrit les scripts de test avec l’IA : un nouveau test prend 3 à 5 minutes au lieu de 30 à 60. Technologies : Cypress, React, Node.js, SQLite, Docker.",
+            "Les tests de non-régression de bout en bout de la plateforme de paiement PowerCARD, et un tableau de bord qui écrit les scripts de test avec l’IA : un nouveau test prend 3 à 5 minutes au lieu de 30 à 60. Technologies : Cypress, React, Node.js, SQLite, Docker.",
         },
         {
-          period: "Juil. 2025 – Sept. 2025",
-          title: "Stagiaire Développeur Full Stack",
+          period: "2025",
+          title: "Back-end et API",
           company: "Z.H MAC Negos",
           description:
-            "Création de 86 API REST sécurisées et performantes avec authentification, filtres, cache et logging complet. Conception d’une architecture back-end optimisée, scalable et prête pour la production. Technologies : Java, Spring Boot, Spring Security, JWT, MySQL.",
+            "Un back-end prêt pour la production : 86 API REST sécurisées, avec authentification, filtres, cache et journalisation complète. Technologies : Java, Spring Boot, Spring Security, JWT, MySQL.",
         },
         {
-          period: "Juil. 2024 – Sept. 2024",
-          title: "Stagiaire Développeur Full Stack",
+          period: "2024",
+          title: "Application web",
           company: "FIZAZI & ASSOCIES",
           description:
-            "Conception, développement et configuration d’une application web pour gérer les fichiers Excel, fournir des tableaux et des statistiques avec des calculs, ainsi que l’exportation des résultats sous format Excel ou Word. Des tableaux de bord permettent de visualiser les résultats. Technologies : React.js, MongoDB, Excel, MERN Stack.",
+            "Les fichiers Excel du cabinet dans une seule application web : calculs, tableaux et statistiques, tableaux de bord, et résultats exportés en Excel ou en Word. Technologies : React.js, MongoDB, Excel, MERN Stack.",
         },
         {
-          period: "Juil. 2023 – Août 2023",
-          title: "Stagiaire Développeur Full Stack",
+          period: "2023",
+          title: "Application de bureau",
           company: "Ciment du Maroc",
           description:
-            "Conception, Développement et Configuration d’une application Desktop pour gérer les réclamations et les réponses des employés. Technologies : Power Apps, Power BI, Excel, SQL Server.",
+            "Les réclamations des employés et les réponses données, suivies dans une seule application. Technologies : Power Apps, Power BI, Excel, SQL Server.",
         },
       ],
       projectGroups: [
@@ -544,7 +544,7 @@ export const translations = {
           ],
         },
         {
-          title: "Projets académiques",
+          title: "Autres projets",
           items: [
             {
               ...projects.busTracking,
@@ -587,7 +587,7 @@ export const translations = {
       text: "Un CRM, un magasin de téléphones, un atelier de couture, un riad, des villas à visiter en 3D.",
     },
     projects: {
-      title: "Applis et sites web",
+      title: "Parmi mes applis et sites web",
     },
     certifications: {
       verify: "Voir le certificat",
@@ -596,7 +596,7 @@ export const translations = {
       next: "Certificat suivant",
     },
     education: {
-      title: "Formation Académique",
+      title: "Formation",
       degrees: "Diplômes",
       conferences: "Conférences",
       items: [
@@ -605,21 +605,20 @@ export const translations = {
           field: "Informatique et Réseaux",
           school: "EMSI, Marrakech",
           location: "Marrakech, Maroc",
-          period: "2023 - 2026",
         },
         {
           degree: "Diplôme Technicien Spécialisé",
           field: "Infrastructure Digitale Option Cloud Computing",
           school: "OFPPT, SYBANTIC",
           location: "Marrakech, Maroc",
-          period: "2021 - 2023",
         },
       ],
     },
     contact: {
       title: "Parlons-en",
       description:
-        "Un site web, une application mobile ou un outil de gestion à construire, des leads à trouver ? Écrivez-moi, on en parle.",
+        "Un site web, une application mobile ou un outil de gestion à construire, des leads à trouver ? Écrivez-moi sur WhatsApp, on en parle.",
+      message: "Bonjour Mohamed, j’ai vu votre portfolio.",
     },
     footer: {
       rights: "Tous droits réservés.",

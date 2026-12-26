@@ -9,8 +9,8 @@ const chips = [
   [{ picture: "mohamed", alt: "Mohamed Karkachi", shape: "about__chip--photo" }],
   [{ picture: "oracle-medal", alt: "", shape: "about__chip--round" }],
   [
-    { picture: "karkachi-icon", alt: "Karkachi Phone", shape: "" },
-    { picture: "bousseta-icon", alt: "Bousseta Couture", shape: "" },
+    { picture: "karkachi-icon", alt: "", shape: "" },
+    { picture: "bousseta-icon", alt: "", shape: "" },
   ],
   [],
 ]

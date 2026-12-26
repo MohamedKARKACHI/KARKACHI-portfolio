@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Logo } from "./logo"
+import { WhatsApp } from "./whatsapp"
 import { useLanguage } from "@/components/language-provider"
 import { useSmoothScroll } from "@/lib/motion"
 
@@ -16,7 +17,7 @@ export function Navigation() {
     { href: "#experience", label: t.nav.experience },
     { href: "#certifications", label: t.nav.certifications },
     { href: "#skills", label: t.nav.skills },
-    { href: "#education", label: t.nav.education },
+    { href: "#contact", label: t.nav.contact },
   ]
 
   return (
@@ -40,9 +41,7 @@ export function Navigation() {
             FR
           </button>
         </div>
-        <a href="#contact" className="nav__contact">
-          {t.nav.contact}
-        </a>
+        <WhatsApp className="nav__contact" />
         <button className="nav__burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
           <i />
           <i />
@@ -50,7 +49,7 @@ export function Navigation() {
       </div>
       {open && (
         <nav className="nav__sheet" onClick={() => setOpen(false)}>
-          {[...links, { href: "#contact", label: t.nav.contact }].map((link) => (
+          {links.map((link) => (
             <a key={link.href} href={link.href}>
               {link.label}
             </a>

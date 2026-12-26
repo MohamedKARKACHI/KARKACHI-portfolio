@@ -118,6 +118,12 @@ html:has(.site)::-webkit-scrollbar-track {
   background: var(--paper);
   color: var(--ink);
 }
+.button svg,
+.nav__contact svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
 .button span {
   transition: transform 0.4s var(--out);
 }
@@ -183,7 +189,11 @@ html:has(.site)::-webkit-scrollbar-track {
   color: var(--red-hi);
 }
 .nav__contact {
-  padding: 11px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px 0 16px;
   border-radius: 999px;
   background: var(--red);
   color: var(--ink);
@@ -222,9 +232,14 @@ html:has(.site)::-webkit-scrollbar-track {
   display: none;
 }
 @media (max-width: 860px) {
-  .nav__links,
-  .nav__contact {
+  .nav__links {
     display: none;
+  }
+  /* the sign alone */
+  .nav__contact {
+    gap: 0;
+    padding: 0 12px;
+    font-size: 0;
   }
   .nav__language {
     margin-left: auto;
@@ -1262,6 +1277,9 @@ html:has(.site)::-webkit-scrollbar-track {
 .studies {
   padding: 14vh 0 16vh;
 }
+.studies--more {
+  padding: 0;
+}
 .studies h2,
 .studies h3 {
   padding: 0 var(--edge);
@@ -1432,6 +1450,11 @@ html:has(.site)::-webkit-scrollbar-track {
 }
 .contact__end p a:hover {
   color: var(--paper);
+}
+@media (max-width: 900px) {
+  .contact__end p a:first-child {
+    flex-basis: 100%; /* the address alone, the two profiles below it */
+  }
 }
 
 /* -------------------------------------------------------------------- footer */
