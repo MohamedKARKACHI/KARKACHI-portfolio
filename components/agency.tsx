@@ -46,7 +46,7 @@ export function Agency() {
     const travel = box.height - stage.current!.clientHeight
     turn.current = box.top > 0 ? -clamp(box.top / screenHeight) : 4 * clamp(-box.top / Math.max(1, travel))
     page.current!.style.setProperty("--turn", turn.current.toFixed(4))
-    copy.current!.toggleAttribute("inert", turn.current > -0.6)
+    copy.current!.toggleAttribute("inert", turn.current > -0.84)
   })
 
   // /c is the address of the QR code on the business card: the contact opens by itself, once
