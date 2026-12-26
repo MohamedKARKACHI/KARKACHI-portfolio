@@ -115,7 +115,7 @@ export const translations = {
       statement: [
         "I am a software developer",
         "in Marrakech. I trained as an engineer at EMSI, finished with an internship at HPS, and I am an Oracle Certified Professional",
-        "in Java. For five months I have been at Altarys Group Immo, working on its CRM and building its apps and websites. I also do lead generation. My two personal iPhone apps",
+        "in Java. I have a permanent, full-time job at Altarys Group Immo: I work on its CRM and build its apps and websites. I also do lead generation. My two personal iPhone apps",
         "are live on the App Store.",
       ],
       experienceTitle: "Professional Experience",
@@ -125,13 +125,12 @@ export const translations = {
       code: "Source code",
       experience: [
         {
-          // shortcut: the five months are written by hand here and in the statement, change them when they no longer hold
-          mark: "5 MONTHS",
-          period: "Aug. 2026 – Present, 5 months",
+          mark: "2026",
+          period: "Aug. 2026 – Present, permanent full-time",
           title: "Full Stack & Mobile Developer",
           company: "Altarys Group Immo",
           description:
-            "A real-estate developer in Marrakech. In five months I have worked on its CRM with the team, and built the apps and websites that show its homes in 3D. Technologies: Spring Boot, Angular, PostgreSQL, SwiftUI, Node.js, Three.js.",
+            "A real-estate developer in Marrakech. I work on its CRM with the team, and build the apps and websites that show its homes in 3D. Technologies: Spring Boot, Angular, PostgreSQL, SwiftUI, Node.js, Three.js.",
           works: [
             {
               mark: "CRM",
@@ -383,7 +382,7 @@ export const translations = {
       statement: [
         "Je suis développeur logiciel",
         "à Marrakech. J’ai suivi le cycle ingénieur de l’EMSI, terminé par un stage chez HPS, et je suis Oracle Certified Professional",
-        "en Java. Depuis cinq mois je suis chez Altarys Group Immo : je travaille sur son CRM et je réalise ses applications et ses sites web. Je fais aussi de la génération de leads. Mes deux applications iPhone personnelles",
+        "en Java. Je suis en CDI à temps plein chez Altarys Group Immo : je travaille sur son CRM et je réalise ses applications et ses sites web. Je fais aussi de la génération de leads. Mes deux applications iPhone personnelles",
         "sont en ligne sur l’App Store.",
       ],
       experienceTitle: "Expériences Professionnelles",
@@ -393,12 +392,12 @@ export const translations = {
       code: "Code source",
       experience: [
         {
-          mark: "5 MOIS",
-          period: "Août 2026 – Aujourd’hui, 5 mois",
+          mark: "2026",
+          period: "Août 2026 – Présent, CDI à temps plein",
           title: "Développeur Full Stack & Mobile",
           company: "Altarys Group Immo",
           description:
-            "Un promoteur immobilier de Marrakech. En cinq mois, j’ai travaillé sur son CRM avec l’équipe, et réalisé les applications et les sites qui montrent ses logements en 3D. Technologies : Spring Boot, Angular, PostgreSQL, SwiftUI, Node.js, Three.js.",
+            "Un promoteur immobilier de Marrakech. Je travaille sur son CRM avec l’équipe, et je réalise les applications et les sites qui montrent ses logements en 3D. Technologies : Spring Boot, Angular, PostgreSQL, SwiftUI, Node.js, Three.js.",
           works: [
             {
               mark: "CRM",
