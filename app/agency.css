@@ -436,6 +436,9 @@
     width: calc(var(--wide) * 0.66);
     text-align: left;
   }
+  .reach h2 {
+    max-width: 10em; /* on two lines, clear of the rim */
+  }
   .reach__phone {
     font-size: clamp(18px, 1.75vw, 25px);
   }
