@@ -6,7 +6,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/components/language-provider"
-import "./globals.css"
+import "../globals.css"
 
 export const metadata: Metadata = {
   title: "Mohamed Karkachi, Full Stack & Mobile Developer",

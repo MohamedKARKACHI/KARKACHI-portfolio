@@ -355,6 +355,22 @@ export const translations = {
         "Have a website, a mobile app or a business tool to build, or leads to bring in? Write to me on WhatsApp and let’s talk about it.",
       message: "Hello Mohamed, I saw your portfolio.",
     },
+    agency: {
+      title: "Your brand, in focus",
+      text: "MMK Digital Agency, in Marrakech. We build your website and your app, shoot your videos and photos, and run your social media.",
+      save: "Save the contact",
+      message: "Hello MMK, I would like to talk about a project.",
+      tradesTitle: "What we do",
+      // in the order of the words around the lens
+      trades: [
+        { name: "Development", text: "Websites, landing pages, mobile apps and business software." },
+        { name: "Community management", text: "Your Instagram and Facebook pages kept alive: ideas, posts and stories." },
+        { name: "Videography", text: "Filming and editing: reels, places and products." },
+        { name: "Photography", text: "Products, places and portraits, made for your website and your pages." },
+      ],
+      works: "Already live",
+      contact: "Let’s talk about your project",
+    },
     footer: {
       rights: "All rights reserved.",
       imagery: "Satellite pictures: Esri, Maxar, Earthstar Geographics.",
@@ -619,6 +635,21 @@ export const translations = {
       description:
         "Un site web, une application mobile ou un outil de gestion à construire, des leads à trouver ? Écrivez-moi sur WhatsApp, on en parle.",
       message: "Bonjour Mohamed, j’ai vu votre portfolio.",
+    },
+    agency: {
+      title: "Votre marque, mise au point",
+      text: "MMK Digital Agency, à Marrakech. Nous créons votre site et votre application, nous réalisons vos vidéos et vos photos, et nous animons vos réseaux sociaux.",
+      save: "Ajouter le contact",
+      message: "Bonjour MMK, j’aimerais parler d’un projet.",
+      tradesTitle: "Nos métiers",
+      trades: [
+        { name: "Développement", text: "Sites web, landing pages, applications mobiles et logiciels de gestion." },
+        { name: "Community management", text: "Vos pages Instagram et Facebook bien vivantes : idées, publications et stories." },
+        { name: "Vidéo", text: "Tournage et montage : reels, lieux et produits." },
+        { name: "Photo", text: "Produits, lieux et portraits, pour votre site et vos réseaux." },
+      ],
+      works: "Déjà en ligne",
+      contact: "Parlons de votre projet",
     },
     footer: {
       rights: "Tous droits réservés.",

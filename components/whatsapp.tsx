@@ -5,13 +5,21 @@ import { useLanguage } from "@/components/language-provider"
 import { PHONE } from "@/lib/translations"
 
 // Opens a conversation with the first words already written.
-export function WhatsApp({ className, children = "WhatsApp" }: { className: string; children?: ReactNode }) {
+export function WhatsApp({
+  className,
+  children = "WhatsApp",
+  message,
+}: {
+  className: string
+  children?: ReactNode
+  message?: string
+}) {
   const { t } = useLanguage()
 
   return (
     <a
       className={className}
-      href={`https://wa.me/${PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(t.contact.message)}`}
+      href={`https://wa.me/${PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(message ?? t.contact.message)}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`WhatsApp ${PHONE}`}

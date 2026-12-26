@@ -13,7 +13,7 @@ import { Education } from "@/components/education"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
 import "lenis/dist/lenis.css"
-import "./site.css"
+import "../site.css"
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" })
 

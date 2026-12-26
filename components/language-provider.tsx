@@ -12,17 +12,20 @@ type LanguageContextType = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en")
+// initial: what the server writes. A page that starts in French turns to English on a phone set to neither French nor Arabic.
+export function LanguageProvider({ children, initial = "en" }: { children: React.ReactNode; initial?: Language }) {
+  const [language, setLanguage] = useState<Language>(initial)
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       const savedLang = localStorage.getItem("language") as Language
       if (savedLang) {
         setLanguage(savedLang)
+      } else if (initial === "fr" && !/^(fr|ar)/.test(navigator.language)) {
+        setLanguage("en")
       }
     }
-  }, [])
+  }, [initial])
 
   useEffect(() => {
     document.documentElement.lang = language
