@@ -27,8 +27,8 @@ const LINKS = [
   },
   {
     name: "E-mail",
-    text: "karkachimohamed045@gmail.com",
-    href: "mailto:karkachimohamed045@gmail.com",
+    text: "mmk.degital@gmail.com",
+    href: "mailto:mmk.degital@gmail.com",
     icon: "M4.5 5.5h15A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17V7a1.5 1.5 0 0 1 1.5-1.5zM3.5 6.5 12 13l8.5-6.5",
   },
 ]
