@@ -5,7 +5,9 @@ const shards = [
   { d: "M170.21 186.58L166.5 148.56 156.36 133.96 144.6 150.82Z", fx: 0, fy: 0, r: 55.72, matrix: ".5773 .8165 -.8165 .5773 140.79 136.86", stops: [0.16, 0.29, 0.44, 0.6] },
   { d: "M14.06 184.74L87.35 133.55 87.94 155.57Z", fx: -45.02, fy: 1.3, r: 46.09, matrix: "-.8374 .5466 -.5466 -.8374 51 159.15", stops: [0.23, 0.34, 0.48, 0.71] },
 ]
-const shades = ['#382424', '#8e2d31', '#cc2934', '#ed2435']
+// The designer's blades start from a near-black, which vanishes on a black page and leaves them cut: they start from a deep red.
+const deep = '#8f101d'
+const shades = ['#a51625', '#bb1b2b', '#d32031', '#ee2537']
 
 const letters =
   "M69.79 48.49L108.89 110.14L128.89 81.1L146.36 108.75L136.91 125.5L127.58 111.38L104.56 145.76L88.02 117.25L88.02 155.57L69.71 162.76ZM179.33 53.32L206.87 53.32L215.27 132.71L195.11 140.2L190.28 82.87L166.45 123.51L197.7 164.09L196.65 153.68L220.19 145.09L258.95 159.78L217.26 159.78L224.97 234.44L159.72 134.6L113.14 210.57L87.33 169.25L92.54 180.47L92.54 210.3L69.59 210.3L69.59 166.22L104.38 153.68L115.01 169.29ZM195.2 140.8L196.57 153.17L216.54 145.99L215.33 133.22Z"
@@ -24,7 +26,7 @@ export function drawLogo(width: number) {
   pen.translate(-14, -48)
   for (const shard of shards) {
     const gradient = pen.createRadialGradient(shard.fx, shard.fy, 0, 0, 0, shard.r)
-    gradient.addColorStop(0, "#181817")
+    gradient.addColorStop(0, deep)
     shard.stops.forEach((offset, n) => gradient.addColorStop(offset, shades[n]))
     pen.save()
     pen.clip(new Path2D(shard.d))
@@ -54,7 +56,7 @@ export function Logo({ full, className }: { full?: boolean; className?: string }
               r={s.r}
               gradientTransform={`matrix(${s.matrix})`}
             >
-              <stop stopColor="#181817" />
+              <stop stopColor={deep} />
               {s.stops.map((offset, n) => (
                 <stop key={n} offset={offset} stopColor={shades[n]} />
               ))}

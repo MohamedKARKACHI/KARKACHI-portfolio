@@ -1,5 +1,5 @@
 import { jsPDF } from "jspdf"
-import type { translations } from "@/lib/translations"
+import { PHONE, type translations } from "@/lib/translations"
 
 const LEFT = 18
 const RIGHT = 192
@@ -59,7 +59,7 @@ export function downloadCV(t: typeof translations.en) {
 
   write("KARKACHI MOHAMED", { size: 22, bold: true })
   write(t.about.role, { size: 12, color: RED, gap: 1 })
-  write("Marrakech  |  +212 619-176173  |  karkachimohamed045@gmail.com", { color: GREY })
+  write(`Marrakech  |  WhatsApp ${PHONE}  |  karkachimohamed045@gmail.com`, { color: GREY })
   write("karkachimohamed.vercel.app  |  linkedin.com/in/mohamed-karkachi  |  github.com/MohamedKARKACHI", {
     color: GREY,
     gap: 3,
@@ -91,7 +91,7 @@ export function downloadCV(t: typeof translations.en) {
   }
 
   heading(t.education.title)
-  for (const item of t.education.items) entry(item.degree, item.period, `${item.school}, ${item.field}`)
+  for (const item of t.education.items) entry(item.degree, "", `${item.school}, ${item.field}`)
 
   heading(t.about.skillsTitle)
   for (const { category, skills } of t.about.skillCategories) row(category, skills.join(", "))

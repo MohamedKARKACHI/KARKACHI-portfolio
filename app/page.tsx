@@ -5,6 +5,7 @@ import { Hero } from "@/components/hero"
 import { About } from "@/components/about"
 import { Tunnel } from "@/components/tunnel"
 import { Projects } from "@/components/projects"
+import { MoreProjects } from "@/components/more-projects"
 import { Experience } from "@/components/experience"
 import { Certifications } from "@/components/certifications"
 import { Skills } from "@/components/skills"
@@ -27,6 +28,7 @@ export default function Home() {
         <About />
         <Tunnel />
         <Projects />
+        <MoreProjects />
         <Experience />
         <Certifications />
         <Skills />

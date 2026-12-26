@@ -47,7 +47,7 @@ export function useSmoothScroll() {
   }, [])
 }
 
-export function scrollPage(to: number | string, duration = 0) {
+export function scrollPage(to: number, duration = 0) {
   lenis?.scrollTo(to, duration ? { duration } : { immediate: true })
 }
 

@@ -24,7 +24,7 @@ export function Footer() {
         {time || "\u00a0"}
       </p>
       <ul className="foot__codes">
-        {["LinkedIn", "GitHub"].map((site) => (
+        {["WhatsApp", "LinkedIn", "GitHub"].map((site) => (
           <li key={site}>
             <img src={`/qr-${site.toLowerCase()}.svg`} alt={`QR code ${site}`} width={96} height={96} loading="lazy" />
             {site}

@@ -2,6 +2,7 @@
 
 import { useRef } from "react"
 import { BlackHole } from "./black-hole"
+import { WhatsApp } from "./whatsapp"
 import { useLanguage } from "@/components/language-provider"
 import { clamp, useBox } from "@/lib/motion"
 
@@ -42,9 +43,7 @@ export function Hero() {
               {t.hero.certified}
             </a>
             <div className="hero__actions">
-              <a href="#contact" className="button">
-                {t.hero.contactMe}
-              </a>
+              <WhatsApp className="button" />
               <button
                 className="button button--line"
                 onClick={() => import("@/lib/cv").then(({ downloadCV }) => downloadCV(t))}
